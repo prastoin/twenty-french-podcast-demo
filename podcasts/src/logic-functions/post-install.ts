@@ -6,6 +6,13 @@ import {
   SEED_PODCAST_FEEDS,
 } from 'src/constants/seed-podcasts';
 import { POST_INSTALL_LOGIC_FUNCTION_UNIVERSAL_IDENTIFIER } from 'src/constants/universal-identifiers';
+import { type Edge } from 'src/types/edge';
+
+type ExistingPodcast = {
+  id: string;
+  name?: string | null;
+  feedUrl?: string | null;
+};
 
 // Creating a podcast with a feed URL is enough: on-podcast-created imports it.
 const handler = async () => {
@@ -18,7 +25,8 @@ const handler = async () => {
     },
   });
 
-  const existingPodcasts = podcasts?.edges.map((edge) => edge.node) ?? [];
+  const existingPodcasts: ExistingPodcast[] =
+    podcasts?.edges.map((edge: Edge<ExistingPodcast>) => edge.node) ?? [];
   const existingFeedUrls = new Set(
     existingPodcasts.map((podcast) => podcast.feedUrl),
   );

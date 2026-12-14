@@ -4,6 +4,7 @@ import { runAgent } from 'twenty-sdk/logic-function';
 import { SPEAKER_EXTRACTOR_AGENT_UNIVERSAL_IDENTIFIER } from 'src/constants/universal-identifiers';
 import { findOrCreateCompany } from 'src/twenty-client/find-or-create-company';
 import { findOrCreatePerson } from 'src/twenty-client/find-or-create-person';
+import { type Edge } from 'src/types/edge';
 import { buildAppearanceName } from 'src/utils/build-appearance-name.util';
 import { buildSpeakerDetectionPrompt } from 'src/utils/build-speaker-detection-prompt.util';
 import { parseDetectedSpeakers } from 'src/utils/parse-detected-speakers.util';
@@ -87,10 +88,12 @@ export const detectEpisodeSpeakers = async (
     const speakers = parseDetectedSpeakers(readAgentText(agentResult.result));
     // Re-detection refreshes existing appearances instead of duplicating them.
     const appearanceIdByPersonId = new Map(
-      episode.appearances?.edges.map((edge) => [
-        edge.node.personId,
-        edge.node.id,
-      ]) ?? [],
+      episode.appearances?.edges.map(
+        (edge: Edge<{ personId?: string | null; id: string }>) => [
+          edge.node.personId,
+          edge.node.id,
+        ],
+      ) ?? [],
     );
 
     let linkedPeopleCount = 0;

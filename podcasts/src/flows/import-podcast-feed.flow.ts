@@ -1,6 +1,7 @@
 import { CoreApiClient } from 'twenty-client-sdk/core';
 
 import { fetchFeedXml } from 'src/rss-client/fetch-feed-xml';
+import { type Edge } from 'src/types/edge';
 import { parseRssFeed } from 'src/utils/parse-rss-feed.util';
 import { readImportSettings } from 'src/utils/read-import-settings.util';
 import { selectEpisodesToImport } from 'src/utils/select-episodes-to-import.util';
@@ -69,7 +70,9 @@ export const importPodcastFeed = async (
     });
 
     const existingGuids = new Set(
-      existingEpisodes?.edges.map((edge) => edge.node.guid) ?? [],
+      existingEpisodes?.edges.map(
+        (edge: Edge<{ guid?: string | null }>) => edge.node.guid,
+      ) ?? [],
     );
     const newEpisodes = selectedEpisodes.filter(
       (episode) => !existingGuids.has(episode.guid),

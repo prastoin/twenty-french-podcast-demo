@@ -1,4 +1,15 @@
-import { type CoreSchema } from 'twenty-client-sdk/core';
+type AppearanceSearchFilter = {
+  and?: AppearanceSearchFilter[];
+  or?: AppearanceSearchFilter[];
+  person?: {
+    name: {
+      firstName?: { ilike: string };
+      lastName?: { ilike: string };
+    };
+  };
+  company?: { name: { ilike: string } };
+  podcastId?: { in: string[] };
+};
 
 const toTokens = (value: string) =>
   value
@@ -14,8 +25,8 @@ export const buildAppearanceSearchFilter = ({
   personName: string | null;
   companyName: string | null;
   podcastIds: string[] | null;
-}): CoreSchema.AppearanceFilterInput => {
-  const conditions: CoreSchema.AppearanceFilterInput[] = [];
+}): AppearanceSearchFilter => {
+  const conditions: AppearanceSearchFilter[] = [];
 
   for (const token of toTokens(personName ?? '')) {
     conditions.push({

@@ -5,11 +5,35 @@ import {
   APPEARANCES_TOOL_CARD_FRONT_COMPONENT_UNIVERSAL_IDENTIFIER,
   FIND_PODCAST_APPEARANCES_LOGIC_FUNCTION_UNIVERSAL_IDENTIFIER,
 } from 'src/constants/universal-identifiers';
+import { type Edge } from 'src/types/edge';
 import { type PodcastAppearanceSearchResult } from 'src/types/podcast-appearance-search-result';
 import { buildAppearanceSearchFilter } from 'src/utils/build-appearance-search-filter.util';
 import { formatPersonName } from 'src/utils/format-person-name.util';
 
 const MAX_RESULTS = 25;
+
+type FoundAppearance = {
+  id: string;
+  speakerRole?: string | null;
+  jobTitle?: string | null;
+  topic?: string | null;
+  publishedAt?: string | null;
+  person?: {
+    id: string;
+    name?: { firstName?: string | null; lastName?: string | null } | null;
+  } | null;
+  company?: { name?: string | null } | null;
+  podcast?: {
+    id: string;
+    name?: string | null;
+    coverImageUrl?: string | null;
+  } | null;
+  episode?: {
+    id: string;
+    title?: string | null;
+    episodePage?: { primaryLinkUrl?: string | null } | null;
+  } | null;
+};
 
 const toNullableString = (value: unknown) =>
   typeof value === 'string' && value.trim() !== '' ? value.trim() : null;
@@ -48,7 +72,8 @@ const handler = async (input: {
               edges: { node: { id: true } },
             },
           })
-        ).podcasts?.edges.map((edge) => edge.node.id) ?? []);
+        ).podcasts?.edges.map((edge: Edge<{ id: string }>) => edge.node.id) ??
+        []);
 
   const { appearances } = await client.query({
     appearances: {
@@ -78,7 +103,8 @@ const handler = async (input: {
     },
   });
 
-  const nodes = appearances?.edges.map((edge) => edge.node) ?? [];
+  const nodes: FoundAppearance[] =
+    appearances?.edges.map((edge: Edge<FoundAppearance>) => edge.node) ?? [];
 
   return {
     query,

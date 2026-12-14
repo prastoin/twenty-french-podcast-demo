@@ -201,8 +201,8 @@ const EpisodeSpeakers = () => {
 
       {isDetecting && (
         <Callout
-          variant="info"
-          Icon={IconSparkles}
+          status="info"
+          icon={<IconSparkles />}
           title="Detecting speakers…"
           description="The AI agent is reading the show notes. Speakers appear here as soon as they are linked."
         />
@@ -210,7 +210,7 @@ const EpisodeSpeakers = () => {
 
       {episode.speakerStatus === 'FAILED' && (
         <Callout
-          variant="error"
+          status="error"
           title="Speaker detection failed"
           description="Try again with Re-detect speakers."
         />
@@ -220,8 +220,8 @@ const EpisodeSpeakers = () => {
         speakers.length === 0 &&
         episode.speakerStatus !== 'FAILED' && (
           <Callout
-            variant="neutral"
-            Icon={IconMicrophone}
+            status="neutral"
+            icon={<IconMicrophone />}
             title="No speaker identified"
             description="The show notes don't name who speaks. Link people manually from the Speakers field."
           />

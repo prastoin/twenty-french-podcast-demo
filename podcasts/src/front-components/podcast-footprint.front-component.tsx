@@ -95,7 +95,7 @@ const PodcastFootprint = () => {
   if (loadState.status === 'error') {
     return (
       <Callout
-        variant="error"
+        status="error"
         title="Could not load podcasts"
         description={loadState.message}
       />
@@ -105,8 +105,8 @@ const PodcastFootprint = () => {
   if (appearances.length === 0) {
     return (
       <Callout
-        variant="neutral"
-        Icon={IconMicrophone}
+        status="neutral"
+        icon={<IconMicrophone />}
         title={
           objectNameSingular === 'company'
             ? 'Nobody from this company on air yet'

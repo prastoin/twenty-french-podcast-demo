@@ -1,6 +1,7 @@
 import { CoreApiClient } from 'twenty-client-sdk/core';
 
 import { type AppearanceDetails } from 'src/types/appearance-details';
+import { type Edge } from 'src/types/edge';
 
 type AppearanceFilter =
   | { personId: string }
@@ -20,6 +21,29 @@ type RawPerson = {
   id: string;
   name?: { firstName?: string; lastName?: string } | null;
   avatarUrl?: string | null;
+};
+
+type RawAppearance = {
+  id: string;
+  speakerRole?: string | null;
+  jobTitle?: string | null;
+  topic?: string | null;
+  publishedAt?: string | null;
+  person?: RawPerson | null;
+  company?: { id: string; name?: string | null } | null;
+  podcast?: {
+    id: string;
+    name?: string | null;
+    coverImageUrl?: string | null;
+  } | null;
+  episode?: {
+    id: string;
+    title?: string | null;
+    publishedAt?: string | null;
+    durationMinutes?: number | null;
+    audioUrl?: string | null;
+    episodePage?: { primaryLinkUrl?: string | null } | null;
+  } | null;
 };
 
 const toPersonSummary = (
@@ -137,7 +161,8 @@ export const fetchAppearances = async (
     },
   });
 
-  const nodes = appearances?.edges.map((edge) => edge.node) ?? [];
+  const nodes: RawAppearance[] =
+    appearances?.edges.map((edge: Edge<RawAppearance>) => edge.node) ?? [];
   const speakersByEpisodeId = withCoSpeakers
     ? await fetchSpeakersByEpisodeId([
         ...new Set(

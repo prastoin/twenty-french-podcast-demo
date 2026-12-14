@@ -33,9 +33,10 @@ Under **Settings → Apps → Podcasts**:
 
 ```bash
 yarn install
-yarn twenty apply                         # sync to the active remote
-yarn twenty dev:function:exec --postInstall   # seed the demo shows
+yarn twenty auth login --url https://your-workspace.twenty.com --name dev
+yarn twenty app apply --create --remote dev      # register and install
+yarn twenty app exec --post-install --remote dev # seed the demo shows
 yarn test:unit
 ```
 
-Dev sync skips install hooks, so run the post-install by hand after the first sync.
+Applying the app does not run its install hooks, so run the post-install by hand after the first apply.

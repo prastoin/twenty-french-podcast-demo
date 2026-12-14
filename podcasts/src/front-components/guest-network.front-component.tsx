@@ -56,7 +56,7 @@ const GuestNetwork = () => {
   if (error !== null) {
     return (
       <Callout
-        variant="error"
+        status="error"
         title="Could not load the guest network"
         description={error}
       />
@@ -81,8 +81,8 @@ const GuestNetwork = () => {
   if (appearances.length === 0) {
     return (
       <Callout
-        variant="neutral"
-        Icon={IconMicrophone}
+        status="neutral"
+        icon={<IconMicrophone />}
         title="No speakers yet"
         description="Add a podcast with an RSS feed: episodes are imported and speakers detected automatically."
       />
