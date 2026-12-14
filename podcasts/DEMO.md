@@ -15,7 +15,7 @@ Runs on any workspace where the app is installed and the seed shows are imported
 
 ## 3. Live: add a show by pasting its RSS
 
-- **Podcasts → Podcasts → + Create**, then paste only the RSS feed in the **RSS feed** cell (leave Name empty):
+- **Podcasts → Shows → + Create**, then paste only the RSS feed in the **RSS feed** cell (leave Name empty):
   `https://api.riverside.com/hosting/ccOVXoYH.rss` (The Big Whale *Future of Finance*: stablecoins, MiCA, DeFi).
 - Within seconds: name, cover, author and website filled in, episodes imported. Open an episode: **Detecting speakers…** then the speakers appear, linked to people/companies.
 

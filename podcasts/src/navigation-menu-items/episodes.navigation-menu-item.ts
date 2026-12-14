@@ -11,10 +11,8 @@ import {
 
 export default defineNavigationMenuItem({
   universalIdentifier: EPISODES_NAVIGATION_MENU_ITEM_UNIVERSAL_IDENTIFIER,
-  name: 'Episodes',
-  icon: 'IconPlayerPlay',
   position: 2,
-  folderUniversalIdentifier:
+  parentUniversalIdentifier:
     PODCASTS_FOLDER_NAVIGATION_MENU_ITEM_UNIVERSAL_IDENTIFIER,
   type: NavigationMenuItemType.VIEW,
   viewUniversalIdentifier: ALL_EPISODES_VIEW_UNIVERSAL_IDENTIFIER,

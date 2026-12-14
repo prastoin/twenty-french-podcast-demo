@@ -11,10 +11,8 @@ import {
 
 export default defineNavigationMenuItem({
   universalIdentifier: PODCASTS_NAVIGATION_MENU_ITEM_UNIVERSAL_IDENTIFIER,
-  name: 'Shows',
-  icon: 'IconMicrophone',
   position: 1,
-  folderUniversalIdentifier:
+  parentUniversalIdentifier:
     PODCASTS_FOLDER_NAVIGATION_MENU_ITEM_UNIVERSAL_IDENTIFIER,
   type: NavigationMenuItemType.OBJECT,
   targetObjectUniversalIdentifier: PODCAST_OBJECT_UNIVERSAL_IDENTIFIER,

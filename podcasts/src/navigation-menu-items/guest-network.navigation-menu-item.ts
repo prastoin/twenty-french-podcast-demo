@@ -14,7 +14,7 @@ export default defineNavigationMenuItem({
   name: 'Guest network',
   icon: 'IconAffiliate',
   position: 0,
-  folderUniversalIdentifier:
+  parentUniversalIdentifier:
     PODCASTS_FOLDER_NAVIGATION_MENU_ITEM_UNIVERSAL_IDENTIFIER,
   type: NavigationMenuItemType.PAGE_LAYOUT,
   pageLayoutUniversalIdentifier: GUEST_NETWORK_PAGE_LAYOUT_UNIVERSAL_IDENTIFIER,

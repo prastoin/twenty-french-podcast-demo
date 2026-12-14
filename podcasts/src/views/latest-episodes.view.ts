@@ -14,10 +14,10 @@ import {
 
 export default defineView({
   universalIdentifier: ALL_EPISODES_VIEW_UNIVERSAL_IDENTIFIER,
-  name: 'Latest episodes',
+  name: 'Latest',
   objectUniversalIdentifier: EPISODE_OBJECT_UNIVERSAL_IDENTIFIER,
   type: ViewType.TABLE,
-  icon: 'IconPlayerPlay',
+  icon: 'IconClock',
   position: 0,
   fields: [
     {

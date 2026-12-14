@@ -15,10 +15,10 @@ import {
 
 export default defineView({
   universalIdentifier: ALL_APPEARANCES_VIEW_UNIVERSAL_IDENTIFIER,
-  name: 'Latest appearances',
+  name: 'Latest',
   objectUniversalIdentifier: APPEARANCE_OBJECT_UNIVERSAL_IDENTIFIER,
   type: ViewType.TABLE,
-  icon: 'IconMicrophone2',
+  icon: 'IconClock',
   position: 0,
   fields: [
     {

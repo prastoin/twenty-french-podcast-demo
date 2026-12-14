@@ -6,7 +6,7 @@ French tech podcasts in your CRM. Paste a show's RSS feed and its episodes are i
 
 | What you see | How it is built |
 | --- | --- |
-| Create a Podcast with an RSS URL and its episodes appear | `on-podcast-created` / `on-podcast-feed-updated` logic functions (database event triggers) + a dependency-free RSS parser |
+| Create a show with an RSS URL and its episodes appear | `on-podcast-created` / `on-podcast-feed-updated` logic functions (database event triggers) + a dependency-free RSS parser |
 | Speakers linked to People and Companies, with their job title *at the time* | `on-episodes-created` (batched database event) → `runAgent` on the `podcast-speaker-extractor` agent |
 | **Podcasts** tab on Person and Company pages | `podcast-footprint` front component in a page layout tab added to the standard record pages |
 | **Speakers** widget on Episode pages: audio player, live detection status, "also heard on…" | `episode-speakers` front component in the episode's Home tab |
@@ -18,8 +18,8 @@ French tech podcasts in your CRM. Paste a show's RSS feed and its episodes are i
 
 ## Data model
 
-- **Podcast**: name, RSS feed, author, cover, website, import status.
-- **Episode** → Podcast: title, air date, duration, audio, page, show notes, speaker detection status.
+- **Show** (the `podcast` object): name, RSS feed, author, cover, website, import status.
+- **Episode** → Show: title, air date, duration, audio, page, show notes, speaker detection status.
 - **Appearance**: joins an Episode to a Person, with the Company, role (host/guest), job title and topic as of that episode. It also links directly to its Podcast, because nested many-to-one relations only resolve one hop.
 
 ## Settings

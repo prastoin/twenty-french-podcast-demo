@@ -17,8 +17,8 @@ export default defineObject({
   universalIdentifier: PODCAST_OBJECT_UNIVERSAL_IDENTIFIER,
   nameSingular: 'podcast',
   namePlural: 'podcasts',
-  labelSingular: 'Podcast',
-  labelPlural: 'Podcasts',
+  labelSingular: 'Show',
+  labelPlural: 'Shows',
   description: 'A podcast show, imported from its RSS feed',
   icon: 'IconMicrophone',
   labelIdentifierFieldMetadataUniversalIdentifier:
