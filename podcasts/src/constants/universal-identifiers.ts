@@ -2,7 +2,7 @@ export const APP_DISPLAY_NAME = 'Podcasts';
 export const APP_DESCRIPTION =
   'French tech podcasts in your CRM: shows, episodes and who speaks where';
 export const APPLICATION_UNIVERSAL_IDENTIFIER =
-  '59090c4d-5200-46d1-9832-98eeea8b8b11';
+  'e9a13755-a210-49f8-bec5-f8b050013f57';
 export const DEFAULT_ROLE_UNIVERSAL_IDENTIFIER =
   '311261e7-d09a-4f96-afc4-d5583402fee9';
 export const HEALTH_CHECK_UNIVERSAL_IDENTIFIER =
